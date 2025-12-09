@@ -1,0 +1,55 @@
+# P2P 打洞配置文件
+
+# 信令服务器配置
+signaling:
+  # 模式: local, remote, websocket
+  mode: local
+  
+  # 本地模式配置
+  local:
+    host: localhost
+    port: 8080
+  
+  # 远程模式配置（使用 ngrok/cloudflare tunnel）
+  remote:
+    url: https://your-tunnel-url.ngrok-free.app
+  
+  # WebSocket 模式配置（使用公共服务）
+  websocket:
+    # 可选: piesocket.com (免费), pusher.com, ably.com
+    provider: piesocket
+    url: wss://free.blr2.piesocket.com/v3/1?api_key=YOUR_API_KEY
+
+# STUN 服务器配置（免费公共服务器）
+stun:
+  servers:
+    - stun.l.google.com:19302
+    - stun1.l.google.com:19302
+    - stun2.l.google.com:19302
+    - stun.cloudflare.com:3478
+    - stun.stunprotocol.org:3478
+  
+  # 默认使用的服务器
+  default: stun.l.google.com:19302
+
+# 打洞配置
+hole_punching:
+  # 快速打洞阶段发送间隔（毫秒）
+  fast_interval_ms: 500
+  
+  # 快速打洞次数
+  fast_count: 20
+  
+  # 保活阶段发送间隔（秒）
+  keepalive_interval_s: 2
+
+# 日志配置
+logging:
+  # 日志级别: debug, info, warn, error
+  level: info
+  
+  # 是否显示时间戳
+  timestamp: true
+  
+  # 是否使用彩色输出
+  color: true
