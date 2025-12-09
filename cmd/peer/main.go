@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	SIGNALING_SERVER = "http://localhost:8080"
+	SIGNALING_SERVER = "https://p2p-simple-demo-production.up.railway.app"
 	STUN_SERVER      = "stun.l.google.com:19302"
 )
 
